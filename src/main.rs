@@ -33,7 +33,7 @@ struct Family {
     techs: &'static [Tech],
 }
 
-const FAMILIES: [Family; 5] = [
+const FAMILIES: [Family; 6] = [
     Family {
         id: "systemes",
         number: "01",
@@ -179,6 +179,36 @@ const FAMILIES: [Family; 5] = [
             },
         ],
     },
+    Family {
+        id: "conteneurisation",
+        number: "06",
+        eyebrow: "Conteneurisation",
+        title: "Conteneurisation",
+        role: "Empaqueter une application avec ses dépendances dans une image, puis la déployer de façon identique du poste de développement au serveur, avec orchestration.",
+        icon: icons::CONTAINERS,
+        techs: &[
+            Tech {
+                name: "Docker",
+                note: "Images et conteneurs",
+                icon: icons::CONTAINER,
+            },
+            Tech {
+                name: "Kubernetes",
+                note: "Orchestration de conteneurs",
+                icon: icons::BOXES,
+            },
+            Tech {
+                name: "Podman",
+                note: "Sans démon, rootless",
+                icon: icons::BOX,
+            },
+            Tech {
+                name: "OpenShift",
+                note: "Kubernetes d'entreprise",
+                icon: icons::BLOCKS,
+            },
+        ],
+    },
 ];
 
 // ---------------------------------------------------------------------------
@@ -315,7 +345,7 @@ const CSS: &str = r##"
 
   .shortcuts {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 10px;
     max-width: 780px;
     margin: 32px auto 0;
@@ -412,7 +442,7 @@ const CSS: &str = r##"
   @media (max-width: 900px) {
     .site-header nav { display: none; }
     .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .shortcuts .shortcut:last-child {
+    .shortcuts .shortcut:last-child:nth-child(odd) {
       grid-column: 1 / -1;
       justify-self: center;
       width: min(100%, 220px);
@@ -485,7 +515,8 @@ fn short_label(id: &str) -> &'static str {
         "virtualisation" => "Virtualisation",
         "sauvegarde" => "Sauvegarde",
         "cloud" => "Cloud",
-        _ => "Supervision",
+        "supervision" => "Supervision",
+        _ => "Conteneurs",
     }
 }
 
@@ -562,8 +593,8 @@ fn render() -> String {
       <p class="hero-kicker">VULGAIT · INFRASTRUCTURE ON-PREMISE</p>
       <h1>Comprendre votre infrastructure.</h1>
       <p class="hero-desc">
-        Systèmes d'exploitation, virtualisation, sauvegarde, cloud et supervision :
-        les briques d'un serveur d'entreprise, situées et expliquées simplement.
+        Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision
+        et conteneurisation : les briques d'un serveur d'entreprise, situées et expliquées simplement.
       </p>
       <div class="shortcuts">
 {shortcuts}      </div>
@@ -598,7 +629,7 @@ fn render() -> String {
     html.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     html.push_str(&format!("<title>{}</title>\n", escape(SITE_TITLE)));
     html.push_str(
-        "<meta name=\"description\" content=\"Systèmes d'exploitation, virtualisation, sauvegarde, cloud et supervision : les briques d'un serveur d'entreprise, expliquées simplement.\">\n",
+        "<meta name=\"description\" content=\"Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision et conteneurisation : les briques d'un serveur d'entreprise, expliquées simplement.\">\n",
     );
     html.push_str("<meta name=\"theme-color\" content=\"#f4f8fb\">\n");
     html.push_str("<meta name=\"color-scheme\" content=\"light\">\n");
@@ -607,7 +638,7 @@ fn render() -> String {
         escape(SITE_TITLE)
     ));
     html.push_str(
-        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : cinq familles de technologies, illustrées avec les icônes de FullInfra.\">\n",
+        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : six familles de technologies, illustrées avec les icônes de FullInfra.\">\n",
     );
     html.push_str("<meta property=\"og:type\" content=\"website\">\n");
     html.push_str(
@@ -680,7 +711,7 @@ mod tests {
     fn familles_et_technologies() {
         let html = render();
         let total: usize = FAMILIES.iter().map(|f| f.techs.len()).sum();
-        assert_eq!(total, 19);
+        assert_eq!(total, 23);
         assert_eq!(html.matches("class=\"tech-card\"").count(), total);
         for family in &FAMILIES {
             assert!(html.contains(&format!("id=\"{}\"", family.id)));
