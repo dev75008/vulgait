@@ -9,7 +9,7 @@ mod icons;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-const SITE_TITLE: &str = "VulgaIT – Comprendre votre infrastructure";
+const SITE_TITLE: &str = "Vulga – Comprendre votre infrastructure";
 
 // ---------------------------------------------------------------------------
 // Données
@@ -348,8 +348,6 @@ const CSS: &str = r##"
     font-weight: 700;
   }
 
-  .logo .dot { color: var(--accent); }
-
   .site-header nav { display: flex; align-items: center; gap: 24px; font-size: 14px; }
 
   .site-header nav a { color: #424242; }
@@ -654,7 +652,7 @@ fn render() -> String {
     body.push_str(
         r##"  <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>VulgaIT</strong> — vulgarisation de l'infrastructure.</p>
+      <p><strong>Vulga</strong> — vulgarisation de l'infrastructure.</p>
     </div>
   </footer>
 "##,
@@ -686,7 +684,7 @@ fn render() -> String {
     html.push_str("<a class=\"skip-link\" href=\"#contenu\">Aller au contenu</a>\n\n");
     html.push_str("<header class=\"site-header\">\n  <div class=\"container header-inner\">\n");
     html.push_str(
-        "    <a class=\"logo\" href=\"#top\"><span class=\"logo-symbol\">V</span><span>Vulga<span class=\"dot\">IT</span></span></a>\n",
+        "    <a class=\"logo\" href=\"#top\"><span class=\"logo-symbol\">V</span><span>Vulga</span></a>\n",
     );
     html.push_str(&nav());
     html.push_str("  </div>\n</header>\n\n<main id=\"contenu\">\n");

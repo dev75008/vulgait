@@ -1,4 +1,4 @@
-# VulgaIT
+# Vulga
 
 Page unique de vulgarisation de l'infrastructure on-premise : systèmes
 d'exploitation, virtualisation, sauvegarde, cloud, supervision, conteneurisation, réseau et sécurité. Aucun formulaire, aucun
