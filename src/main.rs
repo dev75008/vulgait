@@ -31,7 +31,7 @@ struct Family {
     techs: &'static [Tech],
 }
 
-const FAMILIES: [Family; 6] = [
+const FAMILIES: [Family; 7] = [
     Family {
         id: "systemes",
         number: "01",
@@ -207,6 +207,31 @@ const FAMILIES: [Family; 6] = [
             },
         ],
     },
+    Family {
+        id: "reseau",
+        number: "07",
+        eyebrow: "Réseau",
+        title: "Réseau",
+        role: "Faire circuler les flux entre les serveurs, les postes et Internet : commutation locale, routage entre réseaux et filtrage des accès.",
+        icon: icons::NETWORK,
+        techs: &[
+            Tech {
+                name: "Switch",
+                note: "Commutation locale, VLAN",
+                icon: icons::NETWORK,
+            },
+            Tech {
+                name: "Routeur",
+                note: "Routage entre réseaux",
+                icon: icons::ROUTER,
+            },
+            Tech {
+                name: "Firewall",
+                note: "Filtrage et périmètre",
+                icon: icons::FIREWALL,
+            },
+        ],
+    },
 ];
 
 // ---------------------------------------------------------------------------
@@ -333,7 +358,7 @@ const CSS: &str = r##"
 
   .shortcuts {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 10px;
     max-width: 780px;
     margin: 32px auto 0;
@@ -501,7 +526,8 @@ fn short_label(id: &str) -> &'static str {
         "sauvegarde" => "Sauvegarde",
         "cloud" => "Cloud",
         "supervision" => "Supervision",
-        _ => "Conteneurs",
+        "conteneurisation" => "Conteneurs",
+        _ => "Réseau",
     }
 }
 
@@ -578,8 +604,8 @@ fn render() -> String {
       <p class="hero-kicker">VULGAIT · INFRASTRUCTURE ON-PREMISE</p>
       <h1>Comprendre votre infrastructure.</h1>
       <p class="hero-desc">
-        Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision
-        et conteneurisation : les briques d'un serveur d'entreprise, situées et expliquées simplement.
+        Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision,
+        conteneurisation et réseau : les briques d'un serveur d'entreprise, situées et expliquées simplement.
       </p>
       <div class="shortcuts">
 {shortcuts}      </div>
@@ -608,7 +634,7 @@ fn render() -> String {
     html.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     html.push_str(&format!("<title>{}</title>\n", escape(SITE_TITLE)));
     html.push_str(
-        "<meta name=\"description\" content=\"Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision et conteneurisation : les briques d'un serveur d'entreprise, expliquées simplement.\">\n",
+        "<meta name=\"description\" content=\"Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision, conteneurisation et réseau : les briques d'un serveur d'entreprise, expliquées simplement.\">\n",
     );
     html.push_str("<meta name=\"theme-color\" content=\"#f4f8fb\">\n");
     html.push_str("<meta name=\"color-scheme\" content=\"light\">\n");
@@ -617,7 +643,7 @@ fn render() -> String {
         escape(SITE_TITLE)
     ));
     html.push_str(
-        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : six familles de technologies, illustrées avec des icônes officielles.\">\n",
+        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : sept familles de technologies, illustrées avec des icônes officielles.\">\n",
     );
     html.push_str("<meta property=\"og:type\" content=\"website\">\n");
     html.push_str(
@@ -687,7 +713,7 @@ mod tests {
     fn familles_et_technologies() {
         let html = render();
         let total: usize = FAMILIES.iter().map(|f| f.techs.len()).sum();
-        assert_eq!(total, 23);
+        assert_eq!(total, 26);
         assert_eq!(html.matches("class=\"tech-card\"").count(), total);
         for family in &FAMILIES {
             assert!(html.contains(&format!("id=\"{}\"", family.id)));
