@@ -31,7 +31,7 @@ struct Family {
     techs: &'static [Tech],
 }
 
-const FAMILIES: [Family; 7] = [
+const FAMILIES: [Family; 8] = [
     Family {
         id: "systemes",
         number: "01",
@@ -232,6 +232,36 @@ const FAMILIES: [Family; 7] = [
             },
         ],
     },
+    Family {
+        id: "securite",
+        number: "08",
+        eyebrow: "Sécurité",
+        title: "Sécurité",
+        role: "Protéger les postes, les serveurs et le réseau : détection des logiciels malveillants, surveillance des intrusions et réponse aux incidents.",
+        icon: icons::DEFENDER,
+        techs: &[
+            Tech {
+                name: "Antivirus",
+                note: "Postes et serveurs",
+                icon: icons::SHIELD,
+            },
+            Tech {
+                name: "IDS",
+                note: "Détection d'intrusion",
+                icon: icons::RADAR,
+            },
+            Tech {
+                name: "IPS",
+                note: "Blocage en temps réel",
+                icon: icons::SHIELD_ALERT,
+            },
+            Tech {
+                name: "EDR",
+                note: "Détection et réponse",
+                icon: icons::SCAN_EYE,
+            },
+        ],
+    },
 ];
 
 // ---------------------------------------------------------------------------
@@ -358,7 +388,7 @@ const CSS: &str = r##"
 
   .shortcuts {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
     max-width: 780px;
     margin: 32px auto 0;
@@ -527,7 +557,8 @@ fn short_label(id: &str) -> &'static str {
         "cloud" => "Cloud",
         "supervision" => "Supervision",
         "conteneurisation" => "Conteneurs",
-        _ => "Réseau",
+        "reseau" => "Réseau",
+        _ => "Sécurité",
     }
 }
 
@@ -605,7 +636,7 @@ fn render() -> String {
       <h1>Comprendre votre infrastructure.</h1>
       <p class="hero-desc">
         Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision,
-        conteneurisation et réseau : les briques d'un serveur d'entreprise, situées et expliquées simplement.
+        conteneurisation, réseau et sécurité : les briques d'un serveur d'entreprise, situées et expliquées simplement.
       </p>
       <div class="shortcuts">
 {shortcuts}      </div>
@@ -634,7 +665,7 @@ fn render() -> String {
     html.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     html.push_str(&format!("<title>{}</title>\n", escape(SITE_TITLE)));
     html.push_str(
-        "<meta name=\"description\" content=\"Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision, conteneurisation et réseau : les briques d'un serveur d'entreprise, expliquées simplement.\">\n",
+        "<meta name=\"description\" content=\"Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision, conteneurisation, réseau et sécurité : les briques d'un serveur d'entreprise, expliquées simplement.\">\n",
     );
     html.push_str("<meta name=\"theme-color\" content=\"#f4f8fb\">\n");
     html.push_str("<meta name=\"color-scheme\" content=\"light\">\n");
@@ -643,7 +674,7 @@ fn render() -> String {
         escape(SITE_TITLE)
     ));
     html.push_str(
-        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : sept familles de technologies, illustrées avec des icônes officielles.\">\n",
+        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : huit familles de technologies, illustrées avec des icônes officielles.\">\n",
     );
     html.push_str("<meta property=\"og:type\" content=\"website\">\n");
     html.push_str(
@@ -713,7 +744,7 @@ mod tests {
     fn familles_et_technologies() {
         let html = render();
         let total: usize = FAMILIES.iter().map(|f| f.techs.len()).sum();
-        assert_eq!(total, 26);
+        assert_eq!(total, 30);
         assert_eq!(html.matches("class=\"tech-card\"").count(), total);
         for family in &FAMILIES {
             assert!(html.contains(&format!("id=\"{}\"", family.id)));

@@ -1,7 +1,7 @@
 # VulgaIT
 
 Page unique de vulgarisation de l'infrastructure on-premise : systèmes
-d'exploitation, virtualisation, sauvegarde, cloud, supervision, conteneurisation et réseau. Aucun formulaire, aucun
+d'exploitation, virtualisation, sauvegarde, cloud, supervision, conteneurisation, réseau et sécurité. Aucun formulaire, aucun
 JavaScript, aucune dépendance réseau.
 
 Les dessins sont ceux du site [FullInfra](https://fullinfra.duckdns.org) :
@@ -30,7 +30,7 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-Les tests contrôlent les quatre familles et les vingt-six technologies,
+Les tests contrôlent les quatre familles et les trente technologies,
 l'absence de formulaire, de champ et de script, la présence des icônes reprises
 de FullInfra, les liens de navigation et l'absence de ressource externe.
 
