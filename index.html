@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VulgaIT – Comprendre votre infrastructure</title>
-<meta name="description" content="Systèmes d'exploitation, virtualisation, sauvegarde et cloud : les briques d'un serveur d'entreprise, expliquées simplement.">
+<meta name="description" content="Systèmes d'exploitation, virtualisation, sauvegarde, cloud et supervision : les briques d'un serveur d'entreprise, expliquées simplement.">
 <meta name="theme-color" content="#f4f8fb">
 <meta name="color-scheme" content="light">
 <meta property="og:title" content="VulgaIT – Comprendre votre infrastructure">
-<meta property="og:description" content="Comprendre l'infrastructure : quatre familles de technologies, illustrées avec les icônes de FullInfra.">
+<meta property="og:description" content="Comprendre l'infrastructure : cinq familles de technologies, illustrées avec les icônes de FullInfra.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230067b8'/%3E%3Ctext x='32' y='44' font-family='Segoe UI,sans-serif' font-size='32' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
 <style>
@@ -141,7 +141,7 @@
 
   .shortcuts {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 10px;
     max-width: 780px;
     margin: 32px auto 0;
@@ -238,6 +238,11 @@
   @media (max-width: 900px) {
     .site-header nav { display: none; }
     .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shortcuts .shortcut:last-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(100%, 220px);
+    }
   }
 
   @media (max-width: 620px) {
@@ -281,6 +286,7 @@
         <a href="#virtualisation">Virtualisation</a>
         <a href="#sauvegarde">Sauvegarde</a>
         <a href="#cloud">Cloud</a>
+        <a href="#supervision">Supervision</a>
     </nav>
     <a class="header-cta" href="https://fullinfra.duckdns.org">Guides FullInfra ↗</a>
   </div>
@@ -292,8 +298,8 @@
       <p class="hero-kicker">VULGAIT · INFRASTRUCTURE ON-PREMISE</p>
       <h1>Comprendre votre infrastructure.</h1>
       <p class="hero-desc">
-        Systèmes d'exploitation, virtualisation, sauvegarde et cloud : les briques
-        d'un serveur d'entreprise, situées et expliquées simplement.
+        Systèmes d'exploitation, virtualisation, sauvegarde, cloud et supervision :
+        les briques d'un serveur d'entreprise, situées et expliquées simplement.
       </p>
       <div class="shortcuts">
       <a class="shortcut" href="#systemes">
@@ -311,6 +317,10 @@
       <a class="shortcut" href="#cloud">
         <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
         <span>Cloud</span>
+      </a>
+      <a class="shortcut" href="#supervision">
+        <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>
+        <span>Supervision</span>
       </a>
       </div>
     </div>
@@ -472,6 +482,48 @@
           <div>
             <h3>Microsoft 365 · Entra ID</h3>
             <p>Collaboration et identités</p>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+    <section class="family" id="supervision" aria-labelledby="supervision-titre">
+      <div class="container">
+        <div class="family-head">
+          <span class="icon-box" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>
+          <div>
+            <span class="eyebrow">05 · Supervision</span>
+            <h2 id="supervision-titre">Supervision</h2>
+            <p>Surveiller les serveurs, les services et les sauvegardes pour détecter une panne avant les utilisateurs : métriques, seuils, alertes et tableaux de bord.</p>
+          </div>
+        </div>
+        <div class="tech-grid">
+        <article class="tech-card">
+          <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>
+          <div>
+            <h3>Zabbix</h3>
+            <p>Métriques et alertes, open source</p>
+          </div>
+        </article>
+        <article class="tech-card">
+          <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+          <div>
+            <h3>Centreon</h3>
+            <p>Supervision d&#39;entreprise</p>
+          </div>
+        </article>
+        <article class="tech-card">
+          <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+          <div>
+            <h3>PRTG</h3>
+            <p>Sondes réseau et serveurs</p>
+          </div>
+        </article>
+        <article class="tech-card">
+          <span class="ico" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          <div>
+            <h3>Grafana</h3>
+            <p>Tableaux de bord et observabilité</p>
           </div>
         </article>
         </div>

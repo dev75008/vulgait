@@ -33,7 +33,7 @@ struct Family {
     techs: &'static [Tech],
 }
 
-const FAMILIES: [Family; 4] = [
+const FAMILIES: [Family; 5] = [
     Family {
         id: "systemes",
         number: "01",
@@ -146,6 +146,36 @@ const FAMILIES: [Family; 4] = [
                 name: "Microsoft 365 · Entra ID",
                 note: "Collaboration et identités",
                 icon: icons::M365,
+            },
+        ],
+    },
+    Family {
+        id: "supervision",
+        number: "05",
+        eyebrow: "Supervision",
+        title: "Supervision",
+        role: "Surveiller les serveurs, les services et les sauvegardes pour détecter une panne avant les utilisateurs : métriques, seuils, alertes et tableaux de bord.",
+        icon: icons::ACTIVITY,
+        techs: &[
+            Tech {
+                name: "Zabbix",
+                note: "Métriques et alertes, open source",
+                icon: icons::ACTIVITY,
+            },
+            Tech {
+                name: "Centreon",
+                note: "Supervision d'entreprise",
+                icon: icons::GAUGE,
+            },
+            Tech {
+                name: "PRTG",
+                note: "Sondes réseau et serveurs",
+                icon: icons::MONITOR,
+            },
+            Tech {
+                name: "Grafana",
+                note: "Tableaux de bord et observabilité",
+                icon: icons::CHART_LINE,
             },
         ],
     },
@@ -285,7 +315,7 @@ const CSS: &str = r##"
 
   .shortcuts {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 10px;
     max-width: 780px;
     margin: 32px auto 0;
@@ -382,6 +412,11 @@ const CSS: &str = r##"
   @media (max-width: 900px) {
     .site-header nav { display: none; }
     .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shortcuts .shortcut:last-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(100%, 220px);
+    }
   }
 
   @media (max-width: 620px) {
@@ -449,7 +484,8 @@ fn short_label(id: &str) -> &'static str {
         "systemes" => "Systèmes",
         "virtualisation" => "Virtualisation",
         "sauvegarde" => "Sauvegarde",
-        _ => "Cloud",
+        "cloud" => "Cloud",
+        _ => "Supervision",
     }
 }
 
@@ -526,8 +562,8 @@ fn render() -> String {
       <p class="hero-kicker">VULGAIT · INFRASTRUCTURE ON-PREMISE</p>
       <h1>Comprendre votre infrastructure.</h1>
       <p class="hero-desc">
-        Systèmes d'exploitation, virtualisation, sauvegarde et cloud : les briques
-        d'un serveur d'entreprise, situées et expliquées simplement.
+        Systèmes d'exploitation, virtualisation, sauvegarde, cloud et supervision :
+        les briques d'un serveur d'entreprise, situées et expliquées simplement.
       </p>
       <div class="shortcuts">
 {shortcuts}      </div>
@@ -562,7 +598,7 @@ fn render() -> String {
     html.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     html.push_str(&format!("<title>{}</title>\n", escape(SITE_TITLE)));
     html.push_str(
-        "<meta name=\"description\" content=\"Systèmes d'exploitation, virtualisation, sauvegarde et cloud : les briques d'un serveur d'entreprise, expliquées simplement.\">\n",
+        "<meta name=\"description\" content=\"Systèmes d'exploitation, virtualisation, sauvegarde, cloud et supervision : les briques d'un serveur d'entreprise, expliquées simplement.\">\n",
     );
     html.push_str("<meta name=\"theme-color\" content=\"#f4f8fb\">\n");
     html.push_str("<meta name=\"color-scheme\" content=\"light\">\n");
@@ -571,7 +607,7 @@ fn render() -> String {
         escape(SITE_TITLE)
     ));
     html.push_str(
-        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : quatre familles de technologies, illustrées avec les icônes de FullInfra.\">\n",
+        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : cinq familles de technologies, illustrées avec les icônes de FullInfra.\">\n",
     );
     html.push_str("<meta property=\"og:type\" content=\"website\">\n");
     html.push_str(
@@ -641,10 +677,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn quatre_familles_et_technologies() {
+    fn familles_et_technologies() {
         let html = render();
         let total: usize = FAMILIES.iter().map(|f| f.techs.len()).sum();
-        assert_eq!(total, 15);
+        assert_eq!(total, 19);
         assert_eq!(html.matches("class=\"tech-card\"").count(), total);
         for family in &FAMILIES {
             assert!(html.contains(&format!("id=\"{}\"", family.id)));
