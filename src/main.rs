@@ -1,4 +1,4 @@
-//! Générateur du site VulgaIT.
+//! Générateur du site SOS Camille.
 //!
 //! Page statique unique, sans formulaire : quatre familles de technologies,
 //! illustrées avec les mêmes icônes que le site FullInfra (Microsoft Fluent et
@@ -9,7 +9,7 @@ mod icons;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-const SITE_TITLE: &str = "Vulga – Comprendre votre infrastructure";
+const SITE_TITLE: &str = "SOS Camille – Comprendre votre infrastructure";
 
 // ---------------------------------------------------------------------------
 // Données
@@ -630,7 +630,7 @@ fn render() -> String {
     body.push_str(&format!(
         r##"  <section class="hero" id="top">
     <div class="container">
-      <p class="hero-kicker">VULGAIT · INFRASTRUCTURE ON-PREMISE</p>
+      <p class="hero-kicker">SOS CAMILLE · INFRASTRUCTURE ON-PREMISE</p>
       <h1>Comprendre votre infrastructure.</h1>
       <p class="hero-desc">
         Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision,
@@ -652,7 +652,7 @@ fn render() -> String {
     body.push_str(
         r##"  <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>Vulga</strong> — vulgarisation de l'infrastructure.</p>
+      <p><strong>SOS Camille</strong> — vulgarisation de l'infrastructure.</p>
     </div>
   </footer>
 "##,
@@ -684,7 +684,7 @@ fn render() -> String {
     html.push_str("<a class=\"skip-link\" href=\"#contenu\">Aller au contenu</a>\n\n");
     html.push_str("<header class=\"site-header\">\n  <div class=\"container header-inner\">\n");
     html.push_str(
-        "    <a class=\"logo\" href=\"#top\"><span class=\"logo-symbol\">V</span><span>Vulga</span></a>\n",
+        "    <a class=\"logo\" href=\"#top\"><span class=\"logo-symbol\">S</span><span>SOS Camille</span></a>\n",
     );
     html.push_str(&nav());
     html.push_str("  </div>\n</header>\n\n<main id=\"contenu\">\n");
