@@ -597,7 +597,7 @@ fn render() -> String {
     body.push_str(
         r##"  <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>VulgaIT</strong> — vulgarisation de l'infrastructure on-premise.</p>
+      <p><strong>VulgaIT</strong> — vulgarisation de l'infrastructure.</p>
     </div>
   </footer>
 "##,
