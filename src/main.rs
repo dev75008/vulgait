@@ -9,7 +9,7 @@ mod icons;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-const SITE_TITLE: &str = "SOS Camille – Comprendre votre infrastructure";
+const SITE_TITLE: &str = "SOS Camille – Vulgarisation infra";
 
 // ---------------------------------------------------------------------------
 // Données
@@ -630,8 +630,8 @@ fn render() -> String {
     body.push_str(&format!(
         r##"  <section class="hero" id="top">
     <div class="container">
-      <p class="hero-kicker">SOS CAMILLE · INFRASTRUCTURE ON-PREMISE</p>
-      <h1>Comprendre votre infrastructure.</h1>
+      <p class="hero-kicker">SOS CAMILLE</p>
+      <h1>Vulgarisation infra</h1>
       <p class="hero-desc">
         Systèmes d'exploitation, virtualisation, sauvegarde, cloud, supervision,
         conteneurisation, réseau et sécurité : les briques d'un serveur d'entreprise, situées et expliquées simplement.
