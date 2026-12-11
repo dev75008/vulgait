@@ -1,0 +1,12 @@
+[package]
+name = "vulgait"
+version = "0.1.0"
+edition = "2021"
+description = "Générateur Rust du site statique VulgaIT (GitHub Pages)"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+strip = true
