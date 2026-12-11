@@ -10,8 +10,6 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 const SITE_TITLE: &str = "VulgaIT – Comprendre votre infrastructure";
-const REPO_URL: &str = "https://github.com/dev75008/vulgait";
-const FULLINFRA_URL: &str = "https://fullinfra.duckdns.org";
 
 // ---------------------------------------------------------------------------
 // Données
@@ -302,16 +300,6 @@ const CSS: &str = r##"
   .site-header nav a { color: #424242; }
   .site-header nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
 
-  .header-cta {
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    padding: 8px 14px;
-    font-size: 13px;
-    border-radius: 2px;
-    white-space: nowrap;
-  }
-  .header-cta:hover { background: #f0f7fd; }
-
   /* ---------- Entête de page ---------- */
   .hero {
     padding: 56px 0 44px;
@@ -428,16 +416,14 @@ const CSS: &str = r##"
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
     gap: 14px 32px;
     font-size: 12.5px;
     color: #616161;
   }
 
   .footer-inner strong { color: #424242; }
-
-  .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
-  .footer-links a:hover { color: var(--accent); text-decoration: underline; }
 
   @media (max-width: 900px) {
     .site-header nav { display: none; }
@@ -459,7 +445,6 @@ const CSS: &str = r##"
     .icon-box .ico { width: 36px; height: 36px; }
     .icon-box > svg { width: 36px; height: 36px; }
     .tech-grid { grid-template-columns: 1fr; }
-    .footer-inner { flex-direction: column; align-items: flex-start; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -468,7 +453,7 @@ const CSS: &str = r##"
   }
 
   @media (forced-colors: active) {
-    .tech-card, .icon-box, .header-cta { border: 1px solid CanvasText; }
+    .tech-card, .icon-box { border: 1px solid CanvasText; }
   }
 
   @media print {
@@ -609,20 +594,14 @@ fn render() -> String {
         body.push_str(&family_html(family));
     }
 
-    body.push_str(&format!(
+    body.push_str(
         r##"  <footer class="site-footer">
     <div class="container footer-inner">
       <p><strong>VulgaIT</strong> — vulgarisation de l'infrastructure on-premise.</p>
-      <div class="footer-links">
-        <a href="{fullinfra}">FullInfra, les guides détaillés</a>
-        <a href="{repo}">Dépôt GitHub</a>
-      </div>
     </div>
   </footer>
 "##,
-        fullinfra = FULLINFRA_URL,
-        repo = REPO_URL
-    ));
+    );
 
     let mut html = String::new();
     html.push_str("<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n");
@@ -638,7 +617,7 @@ fn render() -> String {
         escape(SITE_TITLE)
     ));
     html.push_str(
-        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : six familles de technologies, illustrées avec les icônes de FullInfra.\">\n",
+        "<meta property=\"og:description\" content=\"Comprendre l'infrastructure : six familles de technologies, illustrées avec des icônes officielles.\">\n",
     );
     html.push_str("<meta property=\"og:type\" content=\"website\">\n");
     html.push_str(
@@ -653,9 +632,6 @@ fn render() -> String {
         "    <a class=\"logo\" href=\"#top\"><span class=\"logo-symbol\">V</span><span>Vulga<span class=\"dot\">IT</span></span></a>\n",
     );
     html.push_str(&nav());
-    html.push_str(&format!(
-        "    <a class=\"header-cta\" href=\"{FULLINFRA_URL}\">Guides FullInfra ↗</a>\n",
-    ));
     html.push_str("  </div>\n</header>\n\n<main id=\"contenu\">\n");
     html.push_str(&body);
     html.push_str("</main>\n\n</body>\n</html>\n");
@@ -741,7 +717,6 @@ mod tests {
         assert!(html.contains(icons::AZURE));
         assert!(html.contains(icons::BACKUP));
         assert!(html.contains("M12.83 2.18")); // chemin Lucide layers
-        assert!(html.contains(FULLINFRA_URL));
     }
 
     #[test]
@@ -750,7 +725,6 @@ mod tests {
         for family in &FAMILIES {
             assert!(html.contains(&format!("href=\"#{}\"", family.id)));
         }
-        assert!(html.contains(REPO_URL));
         assert!(html.contains("lang=\"fr\""));
     }
 
@@ -759,9 +733,7 @@ mod tests {
         let html = render();
         for line in html.lines().filter(|l| l.contains("http")) {
             assert!(
-                line.contains(REPO_URL)
-                    || line.contains(FULLINFRA_URL)
-                    || line.contains("http://www.w3.org/2000/svg"),
+                line.contains("http://www.w3.org/2000/svg"),
                 "URL inattendue : {line}"
             );
         }
