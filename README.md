@@ -30,7 +30,7 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-Les tests contrôlent les quatre familles et les trente technologies,
+Les tests contrôlent les quatre familles et les trente et une technologies,
 l'absence de formulaire, de champ et de script, la présence des icônes reprises
 de FullInfra, les liens de navigation et l'absence de ressource externe.
 

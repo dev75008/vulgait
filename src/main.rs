@@ -230,6 +230,11 @@ const FAMILIES: [Family; 8] = [
                 note: "Filtrage et périmètre",
                 icon: icons::FIREWALL,
             },
+            Tech {
+                name: "WiFi",
+                note: "Bornes, contrôleur, SSID",
+                icon: icons::WIFI,
+            },
         ],
     },
     Family {
@@ -742,7 +747,7 @@ mod tests {
     fn familles_et_technologies() {
         let html = render();
         let total: usize = FAMILIES.iter().map(|f| f.techs.len()).sum();
-        assert_eq!(total, 30);
+        assert_eq!(total, 31);
         assert_eq!(html.matches("class=\"tech-card\"").count(), total);
         for family in &FAMILIES {
             assert!(html.contains(&format!("id=\"{}\"", family.id)));
